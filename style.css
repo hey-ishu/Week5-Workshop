@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #eaf3ff;
+  color: #333;
+}
+
+img, video, iframe {
+  max-width: 64%;
+}
+
+/* Header and nav: Flexbox */
+header {
+  background-color: #66a6ff;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: white;
+  color: #66a6ff;
+}
+
+/* Main and sidebar: Grid */
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+section, aside {
+  background-color: white;
+  border: 1px solid #66a6ff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+h2, h3 {
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #2f6fd1;
+  border-bottom: 2px solid #eaf3ff;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+/* Click: Grid */
+.click {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.click article {
+  background-color: #f5f9ff;
+  border: 1px solid #66a6ff;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.click article img {
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.click article h3 {
+  color: #2f6fd1;
+}
+
+.click article:first-child {
+  grid-column: span 2;
+}
+
+.click article:hover {
+  background-color: #dcecff;
+  border-color: #2f6fd1;
+}
+
+/* Sidebar */
+aside {
+  align-self: start;
+}
+
+aside h3 {
+  color: #2f6fd1;
+  border-left: 4px solid #66a6ff;
+  padding-left: 10px;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+aside p {
+  background-color: #f5f9ff;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+footer {
+  background-color: #66a6ff;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* Tablet */
+@media (max-width: 500px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 300px) {
+  header {
+    flex-direction: column;
+  }
+  .click {
+    grid-template-columns: 1fr;
+  }
+  .click article:first-child {
+    grid-column: auto;
+  }
+}
